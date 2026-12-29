@@ -347,6 +347,14 @@ const SERIES={
 };
 const POSTS=[
   {
+    slug:"dengue-data-to-stock-plan",
+    series:"From my projects",
+    date:"29 December 2026",
+    minutes:7,
+    title:"From a dengue dashboard to a stock plan for 8 divisions",
+    excerpt:"How I went from the charts on a public dengue dashboard to a weekly order for saline, ORS and repellent in all 8 divisions, and where the plan breaks."
+  },
+  {
     slug:"dengue-missing-admissions",
     series:"From my projects",
     date:"8 October 2026",

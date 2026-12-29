@@ -402,7 +402,40 @@ def fig_dengue_gap():
     return svg(300, "".join(b), "Line chart of weekly dengue admissions in Bangladesh in 2023: the national total and the sum of the eight divisions as published, with a gap of about 105,000 admissions opening from late July")
 
 
-FIGS = {"dengue": fig_dengue, "boxplot": fig_boxplot, "shapes": fig_shapes, "zscore": fig_zscore, "scatter": fig_scatter, "ppv": fig_ppv, "binomial": fig_binomial, "poisson": fig_poisson, "negbin": fig_negbin, "normal": fig_normal_rule, "t": fig_t, "clt": fig_clt, "ci": lambda: fig_ci()[0], "pvalue": fig_pvalue, "power": fig_power, "dengue_gap": fig_dengue_gap}
+Y24 = [468, 267, 189, 160, 112, 117, 61, 59, 77, 65, 65, 83, 64, 72, 67, 146, 157, 135, 153, 180, 151, 124, 162, 176, 136, 264, 285, 519, 402, 683, 1255, 1016, 1450, 1742, 1882, 2366, 3382, 4519, 5457, 6802, 6443, 6772, 7081, 7502, 7891, 7540, 7116, 5757, 4163, 2872, 1525, 839]
+Y25 = [567, 352, 258, 190, 149, 88, 127, 99, 62, 52, 117, 96, 56, 35, 172, 153, 238, 189, 318, 394, 491, 488, 585, 809, 1690, 2053, 2470, 2506, 2329, 2331, 2207, 2408, 2177, 2290, 2706, 2923, 3375, 3885, 4115, 3655, 4741, 5293, 5398, 6216, 6835, 6510, 5623, 4280, 3552, 2777, 1507, 851]
+Y26 = [605, 333, 220, 183, 153, 101, 96, 132, 80, 72, 68, 66, 56, 158, 148, 156, 161, 125, 153, 183, 211, 126, 431, 462, 614, 948, 969, 1376, 2039, 2628, 3041, 2992, 4500, 4917, 5496, 7446, 9244, 10103, 11157]
+NEXT26 = [11612, 12673, 13097, 12499]
+RULES26 = [("Forecast, range buffer", 99.5, 63.7), ("Forecast, past error buffer", 94.3, 56.5), ("Repeat last week", 92.4, 87.0), ("Same week last year", 78.0, 50.0)]
+
+
+def fig_dengue_years():
+    p = Plot(80, 20, 540, 250, 0, 51, 0, 21000)
+    grey = 'style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round"'
+    b = [p.ygrid([0, 5000, 10000, 15000, 20000], comma), p.baseline()]
+    b += [f'<path {grey} d="{p.path(range(52), y)}"/>' for y in (Y24, Y25)]
+    b.append(f'<path class="l2" d="{p.path(range(52), NAT23)}"/><path class="l1" d="{p.path(range(39), Y26)}"/>')
+    b.append(f'<path class="l1" stroke-dasharray="2 5" d="{p.path(range(38, 43), Y26[-1:] + NEXT26)}"/>')
+    b.append("".join(txt(p.x(i), p.y(0) + 18, m, anchor="middle") for i, m in ((0, "Jan"), (13, "Apr"), (26, "Jul"), (39, "Oct"), (51, "Dec"))))
+    b.append(txt(p.x(33.5), p.y(19300), "2023", "ttl", "end") + txt(p.x(33.4), p.y(6900), "2026", "ttl", "end") + txt(p.x(43), p.y(12900), "forecast", "ann"))
+    b.append(txt(p.x(47.3), p.y(7500), "2024", "ann") + txt(p.x(39.3), p.y(2500), "2025", "ann"))
+    b.append(f'<text transform="translate(14 {f(p.y0 + p.h / 2)}) rotate(-90)" text-anchor="middle">Admissions per week</text>')
+    return svg(298, "".join(b), "Line chart of weekly dengue admissions in Bangladesh for 2023, 2024, 2025 and 2026. 2023 peaks above 20,000 a week in September, 2024 and 2025 peak below 8,000 in early November, and 2026 reaches 11,157 in the week of 20 September with a forecast of 11,612 to 13,097 for the next four weeks")
+
+
+def fig_stock_rules():
+    x0, w = 200, 420
+    b = [f'<rect class="s1" x="{x0}" y="4" width="14" height="12" rx="3"/>' + txt(x0 + 21, 15, "2026 season", "ann") + f'<rect class="s2" x="{x0 + 130}" y="4" width="14" height="12" rx="3"/>' + txt(x0 + 151, 15, "Surprise outbreak", "ann")]
+    for i, (name, a, c) in enumerate(RULES26):
+        y = 38 + i * 62
+        b.append(txt(x0 - 12, y + 24, name, "ann", "end"))
+        for j, v in enumerate((a, c)):
+            b.append(f'<rect class="s{j + 1}" x="{x0}" y="{y + j * 21}" width="{f(v / 100 * w)}" height="18" rx="4"/>' + txt(x0 + v / 100 * w + 8, y + j * 21 + 14, f"{v:.1f}%", "ann"))
+    b.append(line(x0, 30, x0, 272, "axis"))
+    return svg(280, "".join(b), "Bar chart of the share of saline demand served. In the 2026 season: forecast with range buffer 99.5%, forecast with past error buffer 94.3%, repeat last week 92.4%, same week last year 78.0%. In a surprise outbreak: 63.7%, 56.5%, 87.0% and 50.0%")
+
+
+FIGS = {"dengue": fig_dengue, "boxplot": fig_boxplot, "shapes": fig_shapes, "zscore": fig_zscore, "scatter": fig_scatter, "ppv": fig_ppv, "binomial": fig_binomial, "poisson": fig_poisson, "negbin": fig_negbin, "normal": fig_normal_rule, "t": fig_t, "clt": fig_clt, "ci": lambda: fig_ci()[0], "pvalue": fig_pvalue, "power": fig_power, "dengue_gap": fig_dengue_gap, "dengue_years": fig_dengue_years, "stock_rules": fig_stock_rules}
 
 if __name__ == "__main__":
     for k, fn in FIGS.items():

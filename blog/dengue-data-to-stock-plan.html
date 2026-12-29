@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From a dengue dashboard to a stock plan for 8 divisions | Md. Ashiqur Rahman Khan</title>
+<meta name="description" content="How I went from the charts on a public dengue dashboard to a weekly order for saline, ORS and repellent in all 8 divisions, and where the plan breaks.">
+<meta name="author" content="Md. Ashiqur Rahman Khan">
+<meta name="theme-color" content="#0f1722">
+<link rel="canonical" href="https://ashiq-r-khan.github.io/blog/dengue-data-to-stock-plan.html">
+<meta property="og:title" content="From a dengue dashboard to a stock plan for 8 divisions">
+<meta property="og:description" content="How I went from the charts on a public dengue dashboard to a weekly order for saline, ORS and repellent in all 8 divisions, and where the plan breaks.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ashiq-r-khan.github.io/blog/dengue-data-to-stock-plan.html">
+<meta property="og:image" content="https://ashiq-r-khan.github.io/assets/blog/dengue-data-to-stock-plan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-29">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../css/style.css?v=20261229b">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 13h4M10 17h4"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#post">Skip to the post</a>
+<header class="nav">
+  <div class="wrap nav__row">
+    <a class="nav__brand" href="../index.html">ASHIQ.KHAN</a>
+    <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg class="icon"><use href="#i-menu"/></svg></button>
+    <nav id="nav-links" aria-label="Sections">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#services">What I Can Do</a>
+      <a href="../index.html#certifications">Certifications</a>
+      <a href="index.html" aria-current="true">Blog</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap art" data-slug="dengue-data-to-stock-plan">
+  <a class="pp__back" href="index.html"><svg class="icon"><use href="#i-back"/></svg>All posts</a>
+  <header class="art__head">
+    <p class="hero__role">From my projects</p>
+    <h1>From a dengue dashboard to a stock plan for 8 divisions</h1>
+    <p class="pp__intro">How I went from the charts on a public dashboard to a weekly order for saline, ORS and mosquito repellent in every division of Bangladesh, and where the plan breaks.</p>
+    <p class="art__meta"><time datetime="2026-12-29">29 December 2026</time> · 7 min read</p>
+  </header>
+  <div class="art__grid">
+    <details class="toc" open><summary>On this page</summary><nav id="toc" aria-label="On this page"></nav></details>
+    <article id="post" class="body">
+<p>In September 2023 the government decided to import <a href="https://www.thedailystar.net/health/disease/news/tackling-dengue-govt-buy-2m-bags-iv-fluids-india-3423096">2 million bags of IV fluid</a>, because saline ran short during the dengue outbreak. In October 2026 Rajshahi Medical College Hospital had been <a href="https://www.newagebd.net/post/miscellany/317744/saline-shortage-hits-rmch-patients-hard">short of saline for about two weeks</a> while dengue and diarrhoea cases were rising.</p>
+<p>A dengue forecast does not fix that by itself. A number like "12,673 admissions in two weeks" does not tell anyone how many bags to send to Khulna. So I did it in two projects. The <a href="../project.html?p=dengue">first one</a> collects the data and forecasts admissions. The <a href="../project.html?p=dengue-stock">second one</a> turns those forecasts into orders. This post walks through the whole chain.</p>
+<div class="box box--note">
+<p>Admissions, forecasts and population come from public data. <strong>Stock, sales and lead times are simulated</strong>, repellent demand is simulated too, and some numbers, like saline bags per patient, are my assumptions. This is a test of ordering rules, not a record of what any distributor did.</p>
+</div>
+<h2 id="data">Step 1: Getting the data</h2>
+<p>The health directorate, DGHS, publishes dengue counts every day, but only as charts on a <a href="https://dashboard.dghs.gov.bd/">dashboard</a>. There is no export button. So I read the numbers out of the chart code in the page, one request per year from 2023 to 2026.</p>
+<p>I saved every page untouched, with the download date in its name. The dashboard changes daily and can revise old numbers, so without a dated copy I could not trace a result back. Everything here rests on the copy from 1 October 2026.</p>
+<p>That gave me 592,614 hospital admissions over 195 weeks, up to the week of 20 September 2026.</p>
+<h2 id="repair">Step 2: Repairing it</h2>
+<p>The raw numbers could not go straight into a model. Some of what I found:</p>
+<ul>
+<li>The 2023 divisions were short by about 105,000 admissions. Dhaka had lost its two city corporations and Barishal reported zeros at its own peak. I rebuilt both from 176 daily press releases. That repair has <a href="dengue-missing-admissions.html">its own post</a>.</li>
+<li>27 days have no report. I kept them as missing, because no report does not mean no patients.</li>
+<li>A spreadsheet had turned some age groups into dates, so ages 11 to 15 became "Nov-15". I mapped them back by rule.</li>
+</ul>
+<p>Every change is written in a cleaning log with the number of cases it touched.</p>
+<h2 id="seasons">Step 3: What the seasons look like</h2>
+<figure class="fig" id="fig-1">
+<div class="fig__scroll"><svg viewBox="0 0 680 298" role="img" aria-label="Line chart of weekly dengue admissions in Bangladesh for 2023, 2024, 2025 and 2026. 2023 peaks above 20,000 a week in September, 2024 and 2025 peak below 8,000 in early November, and 2026 reaches 11,157 in the week of 20 September with a forecast of 11,612 to 13,097 for the next four weeks"><text x="72" y="274" text-anchor="end">0</text><line class="grid" x1="80" x2="620" y1="210.5" y2="210.5"/><text x="72" y="214.5" text-anchor="end">5,000</text><line class="grid" x1="80" x2="620" y1="151" y2="151"/><text x="72" y="155" text-anchor="end">10,000</text><line class="grid" x1="80" x2="620" y1="91.4" y2="91.4"/><text x="72" y="95.4" text-anchor="end">15,000</text><line class="grid" x1="80" x2="620" y1="31.9" y2="31.9"/><text x="72" y="35.9" text-anchor="end">20,000</text><line class="axis" x1="80" x2="620" y1="270" y2="270"/><path style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round" d="M80 264.4 L90.6 266.8 L101.2 267.8 L111.8 268.1 L122.4 268.7 L132.9 268.6 L143.5 269.3 L154.1 269.3 L164.7 269.1 L175.3 269.2 L185.9 269.2 L196.5 269 L207.1 269.2 L217.6 269.1 L228.2 269.2 L238.8 268.3 L249.4 268.1 L260 268.4 L270.6 268.2 L281.2 267.9 L291.8 268.2 L302.4 268.5 L312.9 268.1 L323.5 267.9 L334.1 268.4 L344.7 266.9 L355.3 266.6 L365.9 263.8 L376.5 265.2 L387.1 261.9 L397.6 255.1 L408.2 257.9 L418.8 252.7 L429.4 249.3 L440 247.6 L450.6 241.8 L461.2 229.7 L471.8 216.2 L482.4 205 L492.9 189 L503.5 193.3 L514.1 189.4 L524.7 185.7 L535.3 180.7 L545.9 176.1 L556.5 180.2 L567.1 185.3 L577.6 201.5 L588.2 220.4 L598.8 235.8 L609.4 251.8 L620 260"/><path style="fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round" d="M80 263.2 L90.6 265.8 L101.2 266.9 L111.8 267.7 L122.4 268.2 L132.9 269 L143.5 268.5 L154.1 268.8 L164.7 269.3 L175.3 269.4 L185.9 268.6 L196.5 268.9 L207.1 269.3 L217.6 269.6 L228.2 268 L238.8 268.2 L249.4 267.2 L260 267.8 L270.6 266.2 L281.2 265.3 L291.8 264.2 L302.4 264.2 L312.9 263 L323.5 260.4 L334.1 249.9 L344.7 245.6 L355.3 240.6 L365.9 240.2 L376.5 242.3 L387.1 242.2 L397.6 243.7 L408.2 241.3 L418.8 244.1 L429.4 242.7 L440 237.8 L450.6 235.2 L461.2 229.8 L471.8 223.8 L482.4 221 L492.9 226.5 L503.5 213.6 L514.1 207 L524.7 205.7 L535.3 196 L545.9 188.6 L556.5 192.5 L567.1 203.1 L577.6 219 L588.2 227.7 L598.8 236.9 L609.4 252.1 L620 259.9"/><path class="l2" d="M80 268.7 L90.6 269.4 L101.2 269.4 L111.8 269.7 L122.4 269.7 L132.9 269.7 L143.5 269.7 L154.1 269.8 L164.7 269.8 L175.3 269.8 L185.9 269.8 L196.5 269.8 L207.1 269.8 L217.6 269.8 L228.2 269.8 L238.8 269.9 L249.4 269.6 L260 269 L270.6 268.6 L281.2 268.3 L291.8 267.1 L302.4 263.9 L312.9 261.9 L323.5 254.7 L334.1 249.2 L344.7 259.7 L355.3 241.8 L365.9 189.7 L376.5 136.3 L387.1 82.8 L397.6 60.9 L408.2 49.3 L418.8 87.2 L429.4 99.5 L440 85.4 L450.6 60 L461.2 41.1 L471.8 30.1 L482.4 47.5 L492.9 62.7 L503.5 74.4 L514.1 82.6 L524.7 116.8 L535.3 127.9 L545.9 123.8 L556.5 152.4 L567.1 183.9 L577.6 201.3 L588.2 224.7 L598.8 243.7 L609.4 254.6 L620 260.5"/><path class="l1" d="M80 262.8 L90.6 266 L101.2 267.4 L111.8 267.8 L122.4 268.2 L132.9 268.8 L143.5 268.9 L154.1 268.4 L164.7 269 L175.3 269.1 L185.9 269.2 L196.5 269.2 L207.1 269.3 L217.6 268.1 L228.2 268.2 L238.8 268.1 L249.4 268.1 L260 268.5 L270.6 268.2 L281.2 267.8 L291.8 267.5 L302.4 268.5 L312.9 264.9 L323.5 264.5 L334.1 262.7 L344.7 258.7 L355.3 258.5 L365.9 253.6 L376.5 245.7 L387.1 238.7 L397.6 233.8 L408.2 234.4 L418.8 216.4 L429.4 211.5 L440 204.6 L450.6 181.4 L461.2 160 L471.8 149.7 L482.4 137.2"/><path class="l1" stroke-dasharray="2 5" d="M482.4 137.2 L492.9 131.8 L503.5 119.1 L514.1 114.1 L524.7 121.2"/><text x="80" y="288" text-anchor="middle">Jan</text><text x="217.6" y="288" text-anchor="middle">Apr</text><text x="355.3" y="288" text-anchor="middle">Jul</text><text x="492.9" y="288" text-anchor="middle">Oct</text><text x="620" y="288" text-anchor="middle">Dec</text><text x="434.7" y="40.2" class="ttl" text-anchor="end">2023</text><text x="433.6" y="187.9" class="ttl" text-anchor="end">2026</text><text x="535.3" y="116.4" class="ann">forecast</text><text x="580.8" y="180.7" class="ann">2024</text><text x="496.1" y="240.2" class="ann">2025</text><text transform="translate(14 145) rotate(-90)" text-anchor="middle">Admissions per week</text></svg></div>
+<figcaption><strong>Figure 1. Weekly dengue admissions in Bangladesh by year.</strong> Hospital admissions from the DGHS dashboard, as national totals. 2026 stops at the week of 20 September, and the dashed part is my forecast for the four weeks after it.</figcaption>
+</figure>
+<p>There is one season a year, but it is not the same season each time. 2023 was about three times the size of 2024 or 2025. It peaked in mid September, and the next two years peaked in early November.</p>
+<p>For stock planning this is the hard part. "Order what we sold last year" fails when the size and the timing both move.</p>
+<h2 id="forecast">Step 4: Forecasting admissions</h2>
+<p>I forecast each division one to four weeks ahead with five models. I chose the settings on 2025 and tested on 2026, always in time order. Two simple guesses were the benchmark: repeat last week, and repeat the same week of last year.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Forecast</th>
+<th class="right">Average error, 2025</th>
+<th class="right">Average error, 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Middle value of the five models</td>
+<td class="right">60.7</td>
+<td class="right">49.3</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td class="right">53.1</td>
+<td class="right">61.6</td>
+</tr>
+<tr>
+<td>ARIMA with yearly waves</td>
+<td class="right">105.4</td>
+<td class="right">44.3</td>
+</tr>
+<tr>
+<td>Repeat last week</td>
+<td class="right">90.6</td>
+<td class="right">96.5</td>
+</tr>
+<tr>
+<td>Same week last year</td>
+<td class="right">118.9</td>
+<td class="right">141.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The error is in admissions per division and week, so lower is better. XGBoost led in 2025 and ARIMA led in 2026. No model won both years. I used the middle value of all five, which was never the best but had the lowest error over the two years together.</p>
+<p>Each forecast also has a range that should hold the real number 80% of the time. That range matters more than the middle value in the next steps, because safety stock comes from being unsure.</p>
+<h2 id="demand">Step 5: From patients to products</h2>
+<p>Hospitals admit patients, but distributors ship bags and sachets. I used one formula per product:</p>
+<ul>
+<li><strong>Saline</strong> = admissions x 4 bags.</li>
+<li><strong>ORS</strong> = (admissions x 5 outpatients + last week's admissions) x 10 sachets.</li>
+<li><strong>Repellent</strong> = households x a normal weekly rate, raised when cases grow fast.</li>
+</ul>
+<p>The 4, 5 and 10 are assumptions. For bags per patient I set 4, using the national treatment guideline as an anchor, and also ran 3 and 6. As a rough check, the saline formula gives 0.95 to 1.90 million bags for 2023. That is the same order of size as the 2 million bag import, which covered more than dengue.</p>
+<h2 id="order">Step 6: How much to order</h2>
+<p>Orders go in once a week and take one week to arrive. So the stock has to last two weeks. The rule is short:</p>
+<p>\[\text{order} = \text{expected demand} + \text{safety stock} - \text{stock in hand}\]</p>
+<p>Safety stock is the extra for when the forecast is too low. I built it in two ways. The <strong>range buffer</strong> uses the forecast range, so a wide range means more extra stock. The <strong>past error buffer</strong> looks at how wrong the forecast was over the last 52 orders. The plan below uses the range buffer.</p>
+<div class="box box--example">
+<p class="box__label">Saline for Dhaka division, week of 27 September 2026 <span class="box__tag">Illustrative numbers</span></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th class="right">Bags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected demand over two weeks</td>
+<td class="right">39,831</td>
+</tr>
+<tr>
+<td>Safety stock</td>
+<td class="right">+ 27,984</td>
+</tr>
+<tr>
+<td>Stock needed</td>
+<td class="right">67,815</td>
+</tr>
+<tr>
+<td>Simulated stock in hand</td>
+<td class="right">− 37,312</td>
+</tr>
+<tr>
+<td><strong>Order</strong></td>
+<td class="right"><strong>30,503</strong></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<h2 id="allocation">Step 7: Sharing it between the divisions</h2>
+<p>The same calculation for every division gives the plan for that week.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Division</th>
+<th class="right">Saline, bags</th>
+<th class="right">ORS, sachets</th>
+<th class="right">Repellent, packets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dhaka</td>
+<td class="right">30,503</td>
+<td class="right">464,734</td>
+<td class="right">1,630,463</td>
+</tr>
+<tr>
+<td>Chattogram</td>
+<td class="right">14,737</td>
+<td class="right">222,176</td>
+<td class="right">1,409,631</td>
+</tr>
+<tr>
+<td>Khulna</td>
+<td class="right">8,166</td>
+<td class="right">136,068</td>
+<td class="right">571,900</td>
+</tr>
+<tr>
+<td>Barishal</td>
+<td class="right">7,417</td>
+<td class="right">116,916</td>
+<td class="right">300,090</td>
+</tr>
+<tr>
+<td>Rajshahi</td>
+<td class="right">4,669</td>
+<td class="right">75,993</td>
+<td class="right">785,864</td>
+</tr>
+<tr>
+<td>Mymensingh</td>
+<td class="right">2,892</td>
+<td class="right">47,620</td>
+<td class="right">391,392</td>
+</tr>
+<tr>
+<td>Rangpur</td>
+<td class="right">2,776</td>
+<td class="right">43,827</td>
+<td class="right">734,817</td>
+</tr>
+<tr>
+<td>Sylhet</td>
+<td class="right">422</td>
+<td class="right">6,276</td>
+<td class="right">385,672</td>
+</tr>
+</tbody>
+</table></div>
+<p>Together that is 71,581 bags of saline.</p>
+<p>And if there is not enough? Then every division gets the same share of its own need. With 80% of the supply, each one gets 80%, and 14,316 bags stay unmet. I thought about giving more to divisions with a higher death rate, but deaths are only published nationally, so I would have had to invent the weights.</p>
+<h2 id="backtest">Step 8: Does it work?</h2>
+<p>I replayed 39 weeks of 2026 and let four ordering rules run side by side. Each rule could only see what was known in the week it ordered. Then I ran a second test, with an outbreak the size of 2023 that the forecast never sees coming.</p>
+<figure class="fig" id="fig-2">
+<div class="fig__scroll"><svg viewBox="0 0 680 280" role="img" aria-label="Bar chart of the share of saline demand served. In the 2026 season: forecast with range buffer 99.5%, forecast with past error buffer 94.3%, repeat last week 92.4%, same week last year 78.0%. In a surprise outbreak: 63.7%, 56.5%, 87.0% and 50.0%"><rect class="s1" x="200" y="4" width="14" height="12" rx="3"/><text x="221" y="15" class="ann">2026 season</text><rect class="s2" x="330" y="4" width="14" height="12" rx="3"/><text x="351" y="15" class="ann">Surprise outbreak</text><text x="188" y="62" class="ann" text-anchor="end">Forecast, range buffer</text><rect class="s1" x="200" y="38" width="417.9" height="18" rx="4"/><text x="625.9" y="52" class="ann">99.5%</text><rect class="s2" x="200" y="59" width="267.5" height="18" rx="4"/><text x="475.5" y="73" class="ann">63.7%</text><text x="188" y="124" class="ann" text-anchor="end">Forecast, past error buffer</text><rect class="s1" x="200" y="100" width="396.1" height="18" rx="4"/><text x="604.1" y="114" class="ann">94.3%</text><rect class="s2" x="200" y="121" width="237.3" height="18" rx="4"/><text x="445.3" y="135" class="ann">56.5%</text><text x="188" y="186" class="ann" text-anchor="end">Repeat last week</text><rect class="s1" x="200" y="162" width="388.1" height="18" rx="4"/><text x="596.1" y="176" class="ann">92.4%</text><rect class="s2" x="200" y="183" width="365.4" height="18" rx="4"/><text x="573.4" y="197" class="ann">87.0%</text><text x="188" y="248" class="ann" text-anchor="end">Same week last year</text><rect class="s1" x="200" y="224" width="327.6" height="18" rx="4"/><text x="535.6" y="238" class="ann">78.0%</text><rect class="s2" x="200" y="245" width="210" height="18" rx="4"/><text x="418" y="259" class="ann">50.0%</text><line class="axis" x1="200" y1="30" x2="200" y2="272"/></svg></div>
+<figcaption><strong>Figure 2. Share of saline demand each rule could serve.</strong> Simulated stock, 1 week lead time, base assumptions. In the surprise outbreak admissions are 2.76 times the 2026 level while the forecasts stay as they were made.</figcaption>
+</figure>
+<p><strong>In the normal test the forecast helped, but not by much.</strong> The two forecast rules served 99.5% and 94.3% of saline demand, against 92.4% for repeating last week. The 99.5% looks great until you see that this rule held 15,205 bags on average, against 8,565 for the other forecast rule and 8,751 for repeating last week. When I gave the rules the same average stock, the forecast with the past error buffer was only 1.3 to 2.2 points ahead of repeating last week, and most of that came from three weeks.</p>
+<p><strong>In the surprise outbreak the forecast lost badly.</strong> Repeating last week served 87.0%. The forecast rules served 63.7% and 56.5%. Repeating last week sees a surge one week later and reacts. A forecast that misses the surge keeps ordering for a normal year. The test is one sided on purpose, because in real life the forecast would be refitted as cases rose.</p>
+<p><strong>And no rule can order stock that does not exist.</strong> I also ran a 2023 sized season with weekly supply capped at the highest week of 2026 so far. This time the forecasts knew the outbreak was coming, and the best rule still fell from 99.2% to 71.6%.</p>
+<h2 id="lessons">What I take from it</h2>
+<ul>
+<li><strong>A better forecast is not automatically a better stock plan.</strong> The model cut the forecast error by about half in 2026. At the same stock, that became one to two points of saline demand.</li>
+<li><strong>Compare rules at the same stock.</strong> A rule that holds more will nearly always look better.</li>
+<li><strong>Watch last week's numbers too.</strong> From these results I would use the forecast in a normal season and keep repeat last week as the alarm. I have not tested that combination.</li>
+<li><strong>Before a big season, supply is the question.</strong> Once the national supply runs out, a smarter ordering rule does not help much.</li>
+</ul>
+<p>It is one simulated season and it was still running when the data ended, so I would not call any of this proven. What it needs next is real stock and lead time records.</p>
+<p>The code, all assumptions with their sources and the dashboard are on <a href="https://github.com/Ashiq-r-khan/Bangladesh-Dengue-Stock-Planning">GitHub</a>. You can also open the <a href="../assets/reports/dengue-stock-dashboard.pdf">dashboard as a PDF</a>. If you work in health supply and see something I got wrong, please tell me.</p>
+    </article>
+  </div>
+  <nav id="pager" class="pp__pager" aria-label="More posts"></nav>
+</main>
+<footer class="footer">
+  <div class="wrap"><p>© <span id="year">2026</span> Md. Ashiqur Rahman Khan</p><p><a href="index.html">All posts</a></p></div>
+</footer>
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../data/site.js?v=20261229b"></script>
+<script defer src="../js/blog.js?v=20261229b"></script>
+</body>
+</html>

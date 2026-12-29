@@ -1,5 +1,5 @@
 """Draw the 1200 x 630 share-preview images in assets/blog/. Needs Playwright with Chromium. Run: python3 _build/share_images.py"""
-import asyncio, math
+import asyncio, math, sys
 import numpy as np
 from scipy import stats as st
 from playwright.async_api import async_playwright
@@ -28,7 +28,11 @@ def gap():
     nat,pub=NAT23[17:],PUB23[17:]; x=lambda i:i/(len(nat)-1)*430; y=lambda v:300-v/21000*290
     top=" L".join(f"{x(i):.1f} {y(v):.1f}" for i,v in enumerate(nat)); bot=" L".join(f"{x(i):.1f} {y(v):.1f}" for i,v in reversed(list(enumerate(pub))))
     return f'<svg width="430" height="300" viewBox="0 0 430 300"><path d="M{top} L{bot} Z" fill="#d95926" fill-opacity=".22"/><path d="M{" L".join(f"{x(i):.1f} {y(v):.1f}" for i,v in enumerate(pub))}" fill="none" stroke="#d95926" stroke-width="4" stroke-linejoin="round"/><path d="M{top}" fill="none" stroke="#1fa8ab" stroke-width="4" stroke-linejoin="round"/><line x1="0" x2="430" y1="300" y2="300" stroke="#33465e" stroke-width="2"/></svg>'
-CARDS=[("dengue-missing-admissions","From my projects","105,000 dengue admissions were missing from the 2023 division data",gap()),("descriptive-statistics","Statistics for Public Health · Part 1","Descriptive statistics for public health",bars()),
+def rules():
+    sys.path.insert(0,str(Path(__file__).resolve().parent)); from figures import RULES26
+    return '<svg width="430" height="300" viewBox="0 0 430 300">'+"".join(f'<rect x="0" y="{i*78}" width="{a*4.3:.0f}" height="26" rx="5" fill="#1fa8ab"/><rect x="0" y="{i*78+30}" width="{c*4.3:.0f}" height="26" rx="5" fill="#d95926"/>' for i,(_,a,c) in enumerate(RULES26))+'</svg>'
+CARDS=[("dengue-data-to-stock-plan","From my projects","From a dengue dashboard to a stock plan for 8 divisions",rules()),
+       ("dengue-missing-admissions","From my projects","105,000 dengue admissions were missing from the 2023 division data",gap()),("descriptive-statistics","Statistics for Public Health · Part 1","Descriptive statistics for public health",bars()),
        ("probability-and-distributions","Statistics for Public Health · Part 2","Probability and distributions for public health",bell()),
        ("inferential-statistics","Statistics for Public Health · Part 3","Inferential statistics for public health",cis()),
        ("blog","Blog","Study notes on statistics for public health data",bell())]

@@ -10,7 +10,7 @@ from figures import FIGS
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
-V = "20261008a"
+V = "20261229b"
 BASE = "https://ashiq-r-khan.github.io"
 BOXES = {"simple": "In simple words", "example": "Example", "mistake": "Common mistake", "remember": "Remember", "own": "From my own work", "note": ""}
 TAGS = {"real": "Real data", "illus": "Illustrative numbers"}
