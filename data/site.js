@@ -4,6 +4,44 @@ const SITE={
 };
 const PROJECTS=[
   {
+    slug:"dengue-stock",
+    title:"From dengue forecast to stock plan in Bangladesh",
+    repo:"Bangladesh-Dengue-Stock-Planning",
+    image:"assets/projects/dengue-stock.jpg",
+    year:"2026",
+    field:"Supply chain, inventory planning",
+    summary:"Weekly dengue forecasts turned into orders for IV saline, ORS and mosquito repellent in 8 divisions, then tested against simple ordering rules on 2026 admissions, with simulated stock and a Power BI dashboard.",
+    result:"The forecast won the actual 2026 season by 1.3 to 2.2 points but lost a surprise outbreak test, 56.5% to 87.0%.",
+    intro:"A stock and distribution plan for IV saline, ORS and mosquito repellent in the 8 divisions of Bangladesh, built on the forecasts from my dengue forecasting project, with safety stock, a weekly inventory simulation, a backtest and a Power BI dashboard. Admissions are public data. Stock, sales and lead times are simulated.",
+    question:"How many units should a distributor hold and send to each division over the next 4 weeks, so that no division runs out at the peak and none is left with dead stock after it?",
+    data:"Public weekly dengue admissions and P10, P50 and P90 forecasts from my forecasting project, with BBS Census 2022 population. The test year is 2026, 39 weeks up to the week of 20 September. Stock, sales, lead times and repellent demand are simulated, and every assumption is listed in one file with its source or marked as assumed.",
+    tools:["Python (pandas, SciPy)","DuckDB","Inventory simulation","Power BI"],
+    findings:[
+      {stat:"+1.3 to 2.2 points",title:"At the same stock, the forecast served a little more",text:"The forecast rule with a past error buffer served 1.3 to 2.2 points more saline demand than repeating last week, with 1 to 6 fewer stockout weeks. The gain is small and most of it came from 3 weeks."},
+      {stat:"87.0% vs 56.5%",title:"A surprise outbreak reversed the result",text:"With 2023 sized admissions that the forecast never saw, repeating last week served 87.0% of saline demand and the matching forecast rule 56.5%. A real forecast would be refitted as cases rose, so this is a worst case."},
+      {stat:"99.5%",title:"The best fill rate came from holding more stock",text:"The buffer built from the forecast range served 99.5% of demand but held 15,205 bags on average, against 8,565 for the past error buffer, which served 94.3%. At matched stock in the season its lead mostly disappeared."},
+      {stat:"71.6%",title:"No ordering rule fixes a supply cap",text:"With 2023 sized demand and national supply capped at the 2026 peak week, the forecast range rule's saline fill rate fell from 99.2% to 71.6%, and the other three rules served less."},
+      {stat:"199,525 bags",title:"Saline demand for the next 4 weeks",text:"This is the middle forecast for all 8 divisions from 27 September 2026. The plan orders 71,581 bags for the first week, and Dhaka needs the most, 30,503."}
+    ],
+    methods:[
+      "Read forecasts, admissions and population from one fixed commit of the forecasting project, and checked the division totals against it.",
+      "Turned admissions into saline, ORS and repellent demand at low, base and high levels, and checked the 2023 saline estimate against the 2 million bag import.",
+      "Set safety stock and reorder points for a weekly review, with one buffer from the forecast range and one from past forecast errors.",
+      "Simulated stock week by week, where each order uses only what was known that week and unmet demand is lost.",
+      "Chose the forecast settings on 2025 and tested on 2026, with repeat last week and same week last year as benchmarks.",
+      "Compared the rules at the same average stock, because a rule that holds more stock wins on fill rate almost by default.",
+      "Stress tested the rules with a 2023 sized outbreak the forecast missed and a cap on national supply, and split short supply in proportion to need.",
+      "Built a 6-page Power BI dashboard that only displays the results."
+    ],
+    shots:[
+      {src:"assets/projects/dengue-stock/1.jpg",caption:"Executive summary"},
+      {src:"assets/projects/dengue-stock/2.jpg",caption:"Stock and reorder"},
+      {src:"assets/projects/dengue-stock/3.jpg",caption:"Allocation"},
+      {src:"assets/projects/dengue-stock/4.jpg",caption:"Scenario backtest"}
+    ],
+    links:[{label:"View the dashboard PDF",href:"assets/reports/dengue-stock-dashboard.pdf"}]
+  },
+  {
     slug:"air",
     title:"Fine particle pollution exposure in Bangladesh, 1998 to 2024",
     repo:"Bangladesh-Air-Pollution-Exposure-Analysis",
